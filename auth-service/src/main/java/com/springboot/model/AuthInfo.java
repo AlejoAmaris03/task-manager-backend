@@ -1,0 +1,22 @@
+package com.springboot.model;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
+public class AuthInfo {
+    @NotBlank(message = "Email is required") 
+    @Size(min = 5, max = 60, message = "Email length must be between 5-60")
+    @Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", message = "Email is not valid")
+    private String email;
+
+    @Size(min = 1, max = 25, message = "Password length must be between 1-25")
+    private String password;
+}
